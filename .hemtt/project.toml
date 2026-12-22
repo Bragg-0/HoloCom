@@ -1,0 +1,31 @@
+name = "HoloCom"
+author = "Bragg"
+prefix = "brg_holocom"
+mainprefix = "x"
+
+[version]
+path = "addons/main/script_version.hpp"
+git_hash = 0
+
+[files]
+include = ["mod.cpp", "README.md"]
+exclude = ["*.png", "*.wav", "*.py"]
+
+[hemtt.release]
+sign = true
+archive = true
+
+[hemtt.launch.default]
+workshop = [
+    "450814997",            # CBA_A3
+    "463939057",            # ACE3
+]
+parameters = ["-noPause", "-noPauseAudio", "-showScriptErrors"]
+mission = "test.VR"
+
+[hemtt.launch.starwars]
+extends = "default"
+workshop = [
+    "894678801",            # Task Force Arrowhead Radio (BETA!!!)
+    "2162749089",           # Legion Studios Core - Stable
+]

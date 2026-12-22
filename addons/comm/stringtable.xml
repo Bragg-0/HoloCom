@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="HoloCom">
+    <Package name="Comm">
+        <Key ID="STR_brg_holocom_comm_ActionAccept">
+            <English>Answer the holocall</English>
+            <French>Répondre à l'appel</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionCall">
+            <English>Call</English>
+            <French>Appeler</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionClose">
+            <English>Close</English>
+            <French>Fermer</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionDecline">
+            <English>Decline</English>
+            <French>Refuser</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionHangup">
+            <English>End the holocall</English>
+            <French>Raccrocher</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionOpen">
+            <English>Holographic communications</English>
+            <French>Communications holographiques</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionPlace">
+            <English>Put down / pick up</English>
+            <French>Poser / reprendre</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_AttributeHeight">
+            <English>Projection height</English>
+            <French>Hauteur de projection</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_AttributeHeightTip">
+            <English>Height of the base of the hologram above the origin of the object, in metres.</English>
+            <French>Hauteur de la base de l'hologramme au-dessus de l'origine de l'objet, en mètres.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_AttributeName">
+            <English>Contact name</English>
+            <French>Nom du contact</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_AttributeNameTip">
+            <English>Name shown in the list of contacts, for example: Bridge.</English>
+            <French>Nom affiché dans la liste des contacts, par exemple : Passerelle.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_AttributeScale">
+            <English>Hologram size</English>
+            <French>Taille de l'hologramme</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_AttributeScaleTip">
+            <English>1 = life size.</English>
+            <French>1 = taille réelle.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_Communicator">
+            <English>Holographic communicator</English>
+            <French>Communicateur holographique</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_CommunicatorTip">
+            <English>Portable projector: lets you call and be called, anywhere on the map.</English>
+            <French>Projecteur portable : permet d'appeler et d'être appelé, partout sur la carte.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_Module">
+            <English>Holographic projector</English>
+            <French>Projecteur holographique</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_NotifyBusy">
+            <English>%1 is already in communication.</English>
+            <French>%1 est déjà en communication.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_NotifyDeclined">
+            <English>%1 declined the call.</English>
+            <French>%1 a refusé l'appel.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_NotifyIncoming">
+            <English>Incoming holocall: %1</English>
+            <French>Appel holographique : %1</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_NotifyIncomingTip">
+            <English>Answer with the scroll-wheel menu or the terminal.</English>
+            <French>Réponds avec la molette ou le terminal.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_NotifyNoAnswer">
+            <English>%1 does not answer.</English>
+            <French>%1 ne répond pas.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_NotifyNoProjector">
+            <English>No projector available: a communicator or a holotable is needed on both sides.</English>
+            <French>Aucun projecteur disponible : il faut un communicateur ou une table de chaque côté.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_NotifyPiP">
+            <English>Holograms need Picture-in-Picture: enable it in the video options.</English>
+            <French>Les hologrammes ont besoin de l'option « Image dans l'image » (PiP) : active-la dans les options vidéo.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingAI">
+            <English>AI units answer</English>
+            <French>Les IA répondent</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingAITip">
+            <English>AI units carrying a communicator answer after 3 seconds.</English>
+            <French>Les IA équipées d'un communicateur répondent au bout de 3 secondes.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingBrightness">
+            <English>Hologram brightness</English>
+            <French>Luminosité des hologrammes</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingBrightnessTip">
+            <English>Brightness of the picture.</English>
+            <French>Luminosité de l'image.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingMax">
+            <English>Maximum holograms drawn</English>
+            <French>Nombre maximal d'hologrammes affichés</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingMaxTip">
+            <English>Each hologram is an additional camera: lower it if the frame rate drops.</English>
+            <French>Chaque hologramme est une caméra de plus : à baisser si les performances chutent.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingSide">
+            <English>Friendly contacts only</English>
+            <French>Contacts alliés uniquement</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingSideTip">
+            <English>Only shows the units of friendly sides in the list of contacts.</English>
+            <French>N'affiche que les unités des camps alliés dans la liste des contacts.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingVoice">
+            <English>Voice during calls</English>
+            <French>Voix pendant les appels</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingVoiceTip">
+            <English>Links the voice of the participants: TFAR intercom, or a custom channel of the game without TFAR.</English>
+            <French>Relie la voix des participants : intercom TFAR, ou canal personnalisé du jeu sans TFAR.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_StatusCalling">
+            <English>Calling %1...</English>
+            <French>Appel de %1...</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_StatusEmpty">
+            <English>No contact in range of the network.</English>
+            <French>Aucun contact sur le réseau.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_StatusInCall">
+            <English>In communication with: %1</English>
+            <French>En communication avec : %1</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_StatusReady">
+            <English>Select a contact to call.</English>
+            <French>Choisis un contact à appeler.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_Table">
+            <English>Holotable</English>
+            <French>Table holographique</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_TerminalTitle">
+            <English>HOLOGRAPHIC COMMUNICATIONS</English>
+            <French>COMMUNICATIONS HOLOGRAPHIQUES</French>
+        </Key>
+    </Package>
+</Project>
