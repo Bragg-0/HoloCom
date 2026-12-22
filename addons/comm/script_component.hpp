@@ -14,6 +14,9 @@
 #define RENDER_RANGE 40     // m, holograms are drawn within this distance
 #define INVITE_TIME 30      // s, before an unanswered call is dropped
 
+#define RING_MARGIN 0.8     // m, between the edge of a table and the callers standing around it
+#define RING_MAX 4          // m, for very large objects
+
 #define FRAME_SIZE 2.6      // m, width and height filmed around the figure
 #define FRAME_CENTER 1.05   // m, height of the middle of the frame above the feet
 #define FOV_FACTOR 1.25     // measured in game: the hologram has the size of a real unit at the same place
@@ -32,6 +35,23 @@
 #define CABIN_ASPECTS [1.25, 1.333, 1.6, 1.778, 2.37, 3.556]    // same as tools/build_assets.py
 #define CABIN_FOCAL 1.3333  // measured in game: height of the screen covered by 1 m at 1 m in the interface
 
+// Levels of light, see lightTier. Same as tools/build_assets.py
+#define LIGHT_TIERS 14
+#define LIGHT_STEP 1.35     // ratio between the apertures of two levels
+#define LIGHT_NIGHT 4.4     // aperture of the level 0
+#define LIGHT_SUN 6.5         // from this exposure, a dark halo is needed behind the holograms
+
+// Holographic map of a fixed projector
+#define MAP_RANGE 15                // m, the map is drawn within this distance
+#define MAP_COUNT 2                 // maps drawn at the same time
+#define MAP_RADII [250, 500, 1000, 2000, 4000, 8000]    // m of terrain around the centre
+#define MAP_LIFT 0.22               // m above the light source
+#define MAP_RELIEF 0.35             // height of the highest point, for a map of radius 1
+#define MAP_EXAGGERATION 3          // the relief is never stretched more than this
+#define MAP_TILES 5                 // same as tools/build_assets.py
+#define MAP_QUADS 8
+#define MAP_BLIPS 80
+
 #define IDD_TERMINAL 86240
 #define IDC_TITLE 100
 #define IDC_LIST 101
@@ -41,3 +61,4 @@
 #define IDC_DECLINE 105
 #define IDC_HANGUP 106
 #define IDC_PLACE 107
+#define IDC_DEVICE 108

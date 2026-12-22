@@ -43,6 +43,8 @@ private _screen = createSimpleObject [QGVAR(screen), getPosASL _projector, true]
 // The engine draws the picture of a camera as opaque. Shown in a display used as a texture ("ca" = with transparency),
 // the additive blending of the material is respected and the black background disappears
 {_screen setObjectTexture [_x, format ["#(argb,1024,1024,1)ui('RscDisplayEmpty','%1','ca')", _target]]} forEach [0, 1];
+private _shade = createSimpleObject [QPATHTOF(data\models\shade.p3d), getPosASL _projector, true];
+_shade hideObject true;
 private _beam = createSimpleObject [QGVAR(beam), getPosASL _projector, true];
 private _glow = "#lightpoint" createVehicleLocal [0, 0, 0];
 _glow setLightColor [0.25, 0.6, 1];
@@ -51,9 +53,9 @@ _glow setLightDayLight true;
 
 private _hologram = createHashMapFromArray [
     ["projector", _projector], ["unit", _unit], ["target", _target], ["stage", _stage], ["figure", _figure], ["camera", _camera],
-    ["screen", _screen], ["beam", _beam], ["glow", _glow], ["backdrop", _backdrop], ["start", diag_tickTime],
+    ["screen", _screen], ["shade", _shade], ["beam", _beam], ["glow", _glow], ["backdrop", _backdrop], ["start", diag_tickTime],
     ["slot", _slot], ["lights", _lights], ["ready", false], ["tier", -1], ["index", 0], ["count", 1], ["front", -1],
-    ["objects", [_figure, _anchor, _backdrop, _screen, _beam, _glow] + _lights]
+    ["objects", [_figure, _anchor, _backdrop, _screen, _shade, _beam, _glow] + _lights]
 ];
 GVAR(holograms) set [_key, _hologram];
 [_hologram] call FUNC(figureUpdate);

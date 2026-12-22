@@ -1,0 +1,44 @@
+class RscMapControl;
+
+// Map drawn on the relief. The blending is additive: black is transparent
+class GVAR(map): RscMapControl {
+    x = 0;
+    y = 0;
+    w = 1;
+    h = 1;
+    scaleMin = 0.0001;
+    scaleMax = 10;
+    scaleDefault = 0.1;
+    maxSatelliteAlpha = 0;
+    alphaFadeStartScale = 0;
+    alphaFadeEndScale = 0;
+    showCountourInterval = 0;
+    drawObjects = 1;
+    colorBackground[] = {0.02, 0.09, 0.16, 1};
+    colorOutside[] = {0, 0.03, 0.06, 1};
+    colorSea[] = {0, 0.02, 0.08, 1};
+    colorForest[] = {0.05, 0.3, 0.32, 0.5};
+    colorForestBorder[] = {0, 0, 0, 0};
+    colorRocks[] = {0.1, 0.2, 0.3, 0.4};
+    colorRocksBorder[] = {0, 0, 0, 0};
+    colorLevels[] = {0.3, 0.7, 1, 0.8};
+    colorCountlines[] = {0.15, 0.5, 0.85, 0.55};
+    colorMainCountlines[] = {0.3, 0.75, 1, 0.9};
+    colorCountlinesWater[] = {0.05, 0.2, 0.45, 0.4};
+    colorMainCountlinesWater[] = {0.05, 0.25, 0.5, 0.5};
+    colorGrid[] = {0.3, 0.7, 1, 0.25};
+    colorGridMap[] = {0.3, 0.7, 1, 0.2};
+    colorTracks[] = {0.5, 0.8, 1, 0.5};
+    colorTracksFill[] = {0.4, 0.7, 0.9, 0.5};
+    colorRoads[] = {0.7, 0.95, 1, 0.9};
+    colorRoadsFill[] = {0.7, 0.95, 1, 0.9};
+    colorMainRoads[] = {1, 1, 1, 1};
+    colorMainRoadsFill[] = {1, 1, 1, 1};
+    colorTrails[] = {0.4, 0.7, 0.9, 0.4};
+    colorTrailsFill[] = {0.4, 0.7, 0.9, 0.4};
+    colorRailWay[] = {0.7, 0.95, 1, 0.8};
+    colorPowerLines[] = {0.2, 0.5, 0.7, 0.4};
+    colorNames[] = {0.8, 0.97, 1, 1};
+    colorText[] = {0.8, 0.97, 1, 1};
+    colorInactive[] = {1, 1, 1, 0.5};
+};

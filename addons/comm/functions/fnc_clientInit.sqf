@@ -4,6 +4,8 @@ GVAR(incoming) = [];
 GVAR(busy) = false;
 GVAR(portable) = false;
 GVAR(joinable) = false;
+GVAR(tableAnswer) = false;
+GVAR(useTable) = true;
 GVAR(nearProjector) = objNull;
 GVAR(lastRing) = -10;
 GVAR(announced) = -1;
@@ -11,6 +13,14 @@ GVAR(holding) = [];
 
 // Holograms being drawn: key -> hashmap, see hologramCreate
 GVAR(holograms) = createHashMap;
+
+// Holographic maps being drawn: netId of the projector -> hashmap, see mapCreate
+GVAR(maps) = createHashMap;
+GVAR(mapAim) = [];
+GVAR(tier) = 0; // see lightTier
+GVAR(tierGain) = 1;
+GVAR(sun) = false;
+GVAR(mapState) = 0; // of the projector next to the player: 0 unavailable, 1 off, 2 on
 
 [QGVAR(notify), {
     params ["_key", "_name"];
@@ -40,7 +50,8 @@ GVAR(holograms) = createHashMap;
 [LINKFUNC(clientTick), 0.25] call CBA_fnc_addPerFrameHandler;
 [LINKFUNC(holdPose), 0.2] call CBA_fnc_addPerFrameHandler;
 [LINKFUNC(hologramReconcile), 0.5] call CBA_fnc_addPerFrameHandler;
-addMissionEventHandler ["EachFrame", {call FUNC(hologramFrame)}];
+[LINKFUNC(mapReconcile), 0.25] call CBA_fnc_addPerFrameHandler;
+addMissionEventHandler ["EachFrame", {call FUNC(lightTier); call FUNC(hologramFrame); call FUNC(mapFrame)}];
 
 if (!isPiPEnabled) then {
     [{[[ICON, 1.2], [LLSTRING(NotifyPiP)]] call CBA_fnc_notify}, [], 5] call CBA_fnc_waitAndExecute;

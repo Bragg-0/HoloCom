@@ -15,6 +15,14 @@ GVAR(joinable) = _call isEqualTo [] && {!isNull GVAR(nearProjector)} && {
     GVAR(calls) findIf {(_x select 1) findIf {(_x select 1) isEqualTo GVAR(nearProjector)} >= 0} >= 0
 };
 
+private _tableFree = !isNull GVAR(nearProjector) && {GVAR(calls) findIf {(_x select 1) findIf {(_x select 1) isEqualTo GVAR(nearProjector)} >= 0} < 0};
+// A personal call can also be answered on the table
+GVAR(tableAnswer) = _tableFree && {GVAR(incoming) isNotEqualTo []} && {(GVAR(incoming) select 0 select 2) isEqualTo _player};
+GVAR(mapState) = 0;
+if (!isNull GVAR(nearProjector) && {GVAR(around) || _tableFree}) then {
+    GVAR(mapState) = [2, 1] select ((GVAR(nearProjector) getVariable [QGVAR(map), []]) isEqualTo []);
+};
+
 // Ringing: projectors around, communicator of the player
 if (diag_tickTime > GVAR(lastRing) + 2.5 && {GVAR(invites) isNotEqualTo []}) then {
     GVAR(lastRing) = diag_tickTime;

@@ -1,7 +1,7 @@
 ambient[] = {0, 0, 0, 1};
 diffuse[] = {0, 0, 0, 1};
 forcedDiffuse[] = {0, 0, 0, 0};
-emmisive[] = {650.0, 650.0, 650.0, 1};
+emmisive[] = {40.4, 40.4, 40.4, 1};
 specular[] = {0, 0, 0, 1};
 specularPower = 40;
 PixelShaderID = "Normal";

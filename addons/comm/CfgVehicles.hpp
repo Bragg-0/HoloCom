@@ -138,6 +138,51 @@ class CfgVehicles {
         hiddenSelectionsTextures[] = {QPATHTOF(data\beam_ca.paa)};
     };
 
+    // Relief of the holographic map, see mapRelief
+    class GVAR(relief): GVAR(screen) {
+        model = "";
+        hiddenSelections[] = {"map", "edge", "shade"};
+        hiddenSelectionsTextures[] = {"#(argb,8,8,3)color(0,0,0,0,CA)", QPATHTOF(data\beam_ca.paa), "#(argb,8,8,3)color(0.01,0.05,0.1,0.95,CA)"};
+        class AnimationSources {
+            #include "ReliefSources.hpp"
+        };
+    };
+#define RELIEF_TILE(N) class GVAR(DOUBLES(relief,N)): GVAR(relief) {model = QPATHTOF(data\models\DOUBLES(relief,N).p3d);}
+    RELIEF_TILE(0);
+    RELIEF_TILE(1);
+    RELIEF_TILE(2);
+    RELIEF_TILE(3);
+    RELIEF_TILE(4);
+    RELIEF_TILE(5);
+    RELIEF_TILE(6);
+    RELIEF_TILE(7);
+    RELIEF_TILE(8);
+    RELIEF_TILE(9);
+    RELIEF_TILE(10);
+    RELIEF_TILE(11);
+    RELIEF_TILE(12);
+    RELIEF_TILE(13);
+    RELIEF_TILE(14);
+    RELIEF_TILE(15);
+    RELIEF_TILE(16);
+    RELIEF_TILE(17);
+    RELIEF_TILE(18);
+    RELIEF_TILE(19);
+    RELIEF_TILE(20);
+    RELIEF_TILE(21);
+    RELIEF_TILE(22);
+    RELIEF_TILE(23);
+    RELIEF_TILE(24);
+
+    class GVAR(blip_man): GVAR(screen) {
+        model = QPATHTOF(data\models\blip_man.p3d);
+        hiddenSelections[] = {"blip"};
+        hiddenSelectionsTextures[] = {"#(argb,8,8,3)color(0.4,0.85,1,1,CO)"};
+    };
+    class GVAR(blip_vehicle): GVAR(blip_man) {
+        model = QPATHTOF(data\models\blip_vehicle.p3d);
+    };
+
     // Portable projector in use (in front of the holder, or on the ground)
     class GVAR(puck): NonStrategic {
         author = AUTHOR;

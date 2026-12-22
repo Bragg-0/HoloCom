@@ -10,7 +10,7 @@ LENS = ("#(argb,8,8,3)color(0.35,0.7,1,1,CO)", P + "lens.rvmat")
 
 class Lod:
     def __init__(self, res):
-        self.res, self.pts, self.nrm, self.faces, self.sel, self.props, self.mass = res, [], [], [], {}, [], 0
+        self.res, self.pts, self.nrm, self.faces, self.sel, self.props, self.mass, self.bones = res, [], [], [], {}, [], 0, {}
 
     def face(self, verts, mat=("", ""), sel=None):
         """verts: [(point, normal, uv)] clockwise seen from outside"""
@@ -43,6 +43,9 @@ class Lod:
         for name, fs in self.sel.items():
             used = {a for f in fs for a, _, _ in self.faces[f][0]}
             tags.append((name, bytes(1 if i in used else 0 for i in range(len(self.pts))) + bytes(1 if i in fs else 0 for i in range(len(self.faces)))))
+        for name, at in self.bones.items():
+            near = bytes(1 if math.dist(p, at) < 1e-4 else 0 for p in self.pts)
+            tags.append((name, near + bytes(len(self.faces))))
         if self.mass: tags.append(("#Mass#", struct.pack("<f", self.mass / len(self.pts)) * len(self.pts)))
         for k, v in self.props: tags.append(("#Property#", k.encode().ljust(64, b"\0") + v.encode().ljust(64, b"\0")))
         b += b"TAGG"
@@ -130,6 +133,11 @@ def models():
     quad(l, -.5, -.5, .5, .5, ("#(argb,8,8,3)color(0,0,0,1,CO)", P + "black.rvmat"))
     l.props = [("autocenter", "0"), ("lodnoshadow", "1")]
     save("backdrop", [l])
+    # Dark halo behind a hologram in full sun
+    l = Lod(1.0)
+    quad(l, -.5, -.5, .5, .5, (P + "shade_sun_ca.paa", P + "cabin_shade.rvmat"))
+    l.props = [("autocenter", "0"), ("lodnoshadow", "1")]
+    save("shade", [l])
     # Light beam: 1 m high truncated cone
     l = Lod(1.0)
     cone(l, .16, 0, .5, 1, 32, (P + "beam_ca.paa", P + "beam_0.rvmat"), "beam")
@@ -143,10 +151,78 @@ def models():
               [(1.06, 0, .34), (.68, .30, .66)])
     projector("puck", [(.060, 0, DARK), (.068, .005, DARK), (.068, .018, METAL), (.057, .027, METAL), (.041, .027, DARK), (.039, .024, DARK)], .039, .024, 24, 1,
               [(.068, 0, .027)])
+    names = relief()
+    # Units on the map: a pin for a man, an arrow for a vehicle, both pointing down to their place / towards their heading
+    mat = ("#(argb,8,8,3)color(0.4,0.85,1,1,CO)", P + "blip_0.rvmat")
+    l = Lod(1.0)
+    cone(l, .01, 0, .3, .8, 10, mat, "blip"); cone(l, .3, .8, .01, 1, 10, mat, "blip")
+    l.props = [("autocenter", "0"), ("lodnoshadow", "1")]
+    save("blip_man", [l])
+    l = Lod(1.0)
+    nose, left, tail, right = (0, .5), (-.4, -.5), (0, -.25), (.4, -.5)
+    for y, up in ((.35, True), (0, False)):
+        for tri in ((nose, tail, left), (nose, right, tail)):
+            # Counterclockwise from above for the top, like disc
+            tri = tri[::-1] if up else tri
+            l.face([((x, y, z), (0, 1 if up else -1, 0), (.5, .5)) for x, z in tri], mat, "blip")
+    for (x0, z0), (x1, z1) in ((nose, right), (right, tail), (tail, left), (left, nose)):
+        v = [((x0, 0, z0), (x0, 0, z0), (.5, .5)), ((x0, .35, z0), (x0, 0, z0), (.5, .5)), ((x1, .35, z1), (x1, 0, z1), (.5, .5)), ((x1, 0, z1), (x1, 0, z1), (.5, .5))]
+        l.face(v, mat, "blip"); l.face(v[::-1], mat, "blip")
+    l.props = [("autocenter", "0"), ("lodnoshadow", "1")]
+    save("blip_vehicle", [l])
     with open(f"{C}/models/model.cfg", "w") as f:
         f.write('class CfgModels {\n    class Default {\n        sectionsInherit = "";\n        sections[] = {};\n        skeletonName = "";\n    };\n'
-                '    class screen: Default {sections[] = {"screen", "dim"};};\n    class backdrop: Default {};\n    class beam: Default {sections[] = {"beam"};};\n'
-                '    class table: Default {sections[] = {"lens"};};\n    class puck: table {};\n};\n')
+                '    class screen: Default {sections[] = {"screen", "dim"};};\n    class backdrop: Default {};\n    class shade: Default {};\n    class beam: Default {sections[] = {"beam"};};\n'
+                '    class table: Default {sections[] = {"lens"};};\n    class puck: table {};\n')
+        f.write('    class relief: Default {\n        sections[] = {"shade", "map", "edge"};\n        skeletonName = "brg_holocom_relief";\n        class Animations {\n')
+        for n in names:
+            f.write(f'            class {n} {{type = "translationY"; source = "user"; selection = "{n}"; minValue = 0; maxValue = 1; offset0 = 0; offset1 = 1;}};\n')
+        f.write("        };\n    };\n    class blip_man: Default {sections[] = {\"blip\"};};\n    class blip_vehicle: blip_man {};\n" + "".join(f"    class relief_{i}: relief {{}};\n" for i in range(RELIEF_TILES ** 2)) + "};\n")
+        f.write('class CfgSkeletons {\n    class brg_holocom_relief {\n        isDiscrete = 1;\n        skeletonInherit = "";\n        skeletonBones[] = {'
+                + ", ".join(f'"{n}", ""' for n in names) + "};\n    };\n};\n")
+
+
+RELIEF_TILES, RELIEF_QUADS = 5, 8
+LIGHT_TIERS, LIGHT_STEP = 14, 1.35    # same as script_component.hpp
+
+
+def relief():
+    """Terrain of the map: a disc of radius 1 cut in tiles, whose points are raised one by one in game (see mapRelief).
+    A point of the grid (a, b in -1..1) is at a * sqrt(1 - b * b / 2), b * sqrt(1 - a * a / 2). Returns the names of the bones"""
+    n = RELIEF_TILES * RELIEF_QUADS
+    def at(i, j):
+        a, b = 2 * i / n - 1, 2 * j / n - 1
+        return a * math.sqrt(1 - b * b / 2), b * math.sqrt(1 - a * a / 2)
+    surface, edge = (P + "beam_ca.paa", P + "relief_0.rvmat"), (P + "beam_ca.paa", P + "relief_edge_0.rvmat")
+    shade = ("#(argb,8,8,3)color(0.01,0.05,0.1,0.95,CA)", P + "relief_shade.rvmat")
+    for tile in range(RELIEF_TILES ** 2):
+        l, i0, j0 = Lod(1.0), tile % RELIEF_TILES * RELIEF_QUADS, tile // RELIEF_TILES * RELIEF_QUADS
+        for i in range(RELIEF_QUADS + 1):
+            for j in range(RELIEF_QUADS + 1):
+                x, z = at(i0 + i, j0 + j)
+                l.bones[f"p{i}_{j}"] = (x, 0, z)
+        for i in range(i0, i0 + RELIEF_QUADS):
+            for j in range(j0, j0 + RELIEF_QUADS):
+                c = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)]
+                l.face([((x, 0, z), (0, 1, 0), ((x + 1) / 2, (1 - z) / 2)) for x, z in c], surface, "map")
+                # Curtain of light under the rim
+                for k, rim in enumerate((j == 0, i == n - 1, j == n - 1, i == 0)):
+                    if not rim: continue
+                    (x0, z0), (x1, z1) = c[(k + 1) % 4], c[k]
+                    v = [((x0, -.08, z0), (x0, 0, z0), (0, 0)), ((x0, 0, z0), (x0, 0, z0), (0, 1)),
+                         ((x1, 0, z1), (x1, 0, z1), (1, 1)), ((x1, -.08, z1), (x1, 0, z1), (1, 0))]
+                    l.face(v, edge, "edge"); l.face(v[::-1], edge, "edge")
+        # Dark veil under the light, drawn first: readable in full sun, and the hills hide what is behind them
+        top = [(v, m) for v, m in l.faces if m is surface]
+        l.faces = [(v, shade) for v, _ in top] + l.faces
+        l.sel = {k: [f + len(top) for f in fs] for k, fs in l.sel.items()}
+        l.sel["shade"] = list(range(len(top)))
+        l.props = [("autocenter", "0"), ("lodnoshadow", "1")]
+        save(f"relief_{tile}", [l])
+    names = [f"p{i}_{j}" for i in range(RELIEF_QUADS + 1) for j in range(RELIEF_QUADS + 1)]
+    with open("addons/comm/ReliefSources.hpp", "w") as f:
+        f.write("// Generated by tools/build_assets.py\n" + "".join(f'class {n} {{source = "user"; animPeriod = 0; initPhase = 0;}};\n' for n in names))
+    return names
 
 
 # Aspect ratios of the screens: the camera of a hologram films with the proportions of the screen
@@ -188,12 +264,17 @@ def rvmats():
     base = ('ambient[] = {{{a}, {a}, {a}, 1}};\ndiffuse[] = {{{a}, {a}, {a}, 1}};\nforcedDiffuse[] = {{0, 0, 0, 0}};\nemmisive[] = {{{e}, 1}};\n'
             'specular[] = {{{s}, {s}, {s}, 1}};\nspecularPower = 40;\nPixelShaderID = "Normal";\nVertexShaderID = "Basic";\n{f}')
     add = 'renderFlags[] = {"NoZWrite", "AddBlend"};\n'
-    # Hologram and beam: one version for the night (0), the twilight (1) and the day (2), chosen by hologramFrame
+    # What shines: one version per level of exposure of the game (see lightTier), from the night (0) to full sun on a pale
+    # floor. Measured in game: the hologram needs 18 at an aperture of 4.4 and 50000 at 108, a power law
     glow = []
-    for i, g in enumerate((18, 400, 1300)):
-        glow += [(f"holo_{i}", 0, f"{g}, {g}, {g}", 0, add), (f"holo_dim_{i}", 0, ", ".join([str(g * .5)] * 3), 0, add),
-                 (f"beam_{i}", 0, f"{g * .12:.1f}, {g * .25:.1f}, {g * .5:.1f}", 0, add)]
-    for name, a, e, s, f in (*glow, ("black", 0, "0, 0, 0", 0, ""), ("lens", .5, "8, 20, 40", 0, ""), ("metal", 1, "0, 0, 0", .25, "")):
+    rgb = lambda e, *c: ", ".join(f"{e * k:.1f}" for k in c)
+    for i in range(LIGHT_TIERS):
+        a = LIGHT_STEP ** i
+        g, m = 18 * a ** 2.5, a ** 1.83
+        glow += [(f"holo_{i}", 0, rgb(g, 1, 1, 1), 0, add), (f"holo_dim_{i}", 0, rgb(g, .5, .5, .5), 0, add),
+                 (f"beam_{i}", 0, rgb(g, .12, .25, .5), 0, add), (f"relief_{i}", 0, rgb(40 * m, 1, 1, 1), 0, add),
+                 (f"relief_edge_{i}", 0, rgb(18 * m, .3, .8, 1.5), 0, add), (f"blip_{i}", 0, rgb(25 * m, 1, 1, 1), 0, "")]
+    for name, a, e, s, f in (*glow, ("black", 0, "0, 0, 0", 0, ""), ("relief_shade", 1, "0, 0, 0", 0, ""), ("lens", .5, "8, 20, 40", 0, ""), ("metal", 1, "0, 0, 0", .25, "")):
         with open(f"{C}/{name}.rvmat", "w") as h: h.write(base.format(a=a, e=e, s=s, f=f))
 
 
@@ -226,6 +307,8 @@ def textures():
     shade = Image.new("RGBA", (128, 128))
     shade.putdata([(4, 14, 34, int(130 * max(0, 1 - ((x - 63.5) / 34) ** 2 - ((y - 63.5) / 63) ** 2) ** .7)) for y in range(128) for x in range(128)])
     paa(shade, "shade_ca")
+    shade.putdata([(4, 14, 34, int(225 * max(0, 1 - ((x - 63.5) / 36) ** 2 - ((y - 63.5) / 63) ** 2) ** .6)) for y in range(128) for x in range(128)])
+    paa(shade, "shade_sun_ca")
     # Icon: projector + figure
     S = 512
     im = Image.new("RGBA", (S, S)); d = ImageDraw.Draw(im); w = (255, 255, 255, 255)

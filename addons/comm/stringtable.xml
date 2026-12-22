@@ -5,6 +5,10 @@
             <English>Answer the holocall</English>
             <French>Répondre à l'appel</French>
         </Key>
+        <Key ID="STR_brg_holocom_comm_ActionAcceptTable">
+            <English>Answer on the table</English>
+            <French>Répondre sur la table</French>
+        </Key>
         <Key ID="STR_brg_holocom_comm_ActionCall">
             <English>Call</English>
             <French>Appeler</French>
@@ -24,6 +28,26 @@
         <Key ID="STR_brg_holocom_comm_ActionJoin">
             <English>Join the holocall</English>
             <French>Rejoindre l'appel</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionMapCenter">
+            <English>Map: centre here</English>
+            <French>Carte : centrer ici</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionMapIn">
+            <English>Map: zoom in</English>
+            <French>Carte : zoomer</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionMapOff">
+            <English>Turn off the map</English>
+            <French>Éteindre la carte</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionMapOn">
+            <English>Show the holographic map</English>
+            <French>Afficher la carte holographique</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_ActionMapOut">
+            <English>Map: zoom out</English>
+            <French>Carte : dézoomer</French>
         </Key>
         <Key ID="STR_brg_holocom_comm_ActionOpen">
             <English>Holographic communications</English>
@@ -64,6 +88,14 @@
         <Key ID="STR_brg_holocom_comm_CommunicatorTip">
             <English>Portable projector: lets you call and be called, anywhere on the map.</English>
             <French>Projecteur portable : permet d'appeler et d'être appelé, partout sur la carte.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_Device">
+            <English>Device: %1</English>
+            <French>Appareil : %1</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_DeviceTip">
+            <English>Click to switch between the table and your communicator</English>
+            <French>Cliquer pour passer de la table à ton communicateur, et inversement</French>
         </Key>
         <Key ID="STR_brg_holocom_comm_Module">
             <English>Holographic projector</English>
@@ -120,6 +152,14 @@
         <Key ID="STR_brg_holocom_comm_SettingMaxTip">
             <English>Each hologram is an additional camera: lower it if the frame rate drops.</English>
             <French>Chaque hologramme est une caméra de plus : à baisser si les performances chutent.</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingRing">
+            <English>Callers around the tables</English>
+            <French>Correspondants autour des tables</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_SettingRingTip">
+            <English>During a call on a table, the callers stand around it and the holographic map can stay on. Otherwise they appear above the table, instead of the map.</English>
+            <French>Pendant un appel sur une table, les correspondants se tiennent autour et la carte holographique peut rester allumée. Sinon, ils apparaissent au-dessus de la table, à la place de la carte.</French>
         </Key>
         <Key ID="STR_brg_holocom_comm_SettingSide">
             <English>Friendly contacts only</English>

@@ -17,7 +17,8 @@ if (_inside) then {
 } else {
     GVAR(cabinHeading) = nil;
 };
-private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
+private _tier = GVAR(tier);
+private _daylight = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
 {
     private _hologram = _y;
     private _projector = _hologram get "projector";
@@ -38,6 +39,12 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
     // Axes of the hologram: to its right, in front of it, up. It faces the local participant.
     // Fixed for a projector on the ground, so that one can walk around. In a vehicle, it leans with the seat
     private _axes = [];
+    // Around a table: everybody stands on the floor, turned towards its centre
+    private _place = [];
+    if (GVAR(around) && {_projector in GVAR(projectors)}) then {
+        private _unit = _hologram get "unit";
+        _place = (_projector getVariable [QGVAR(places), []]) select {(_x select 0) isEqualTo _unit};
+    };
     private _origin = _projector modelToWorldVisualWorld [0, 0, _height];
     if (_seated) then {
         private _axisFront = vectorDirVisual _viewer;
@@ -51,7 +58,17 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
         };
         _axisFront = _axisFront vectorMultiply -1;
         _axes = [_axisFront vectorCrossProduct _axisUp, _axisFront, _axisUp];
-    } else {
+    };
+    if (_place isNotEqualTo []) then {
+        private _angle = _place select 0 select 1;
+        ([_projector] call FUNC(ringRadius)) params ["_radius", "_floor"];
+        _origin = _projector modelToWorldVisualWorld [_radius * sin _angle, _radius * cos _angle, _floor];
+        private _out = _projector vectorModelToWorldVisual [sin _angle, cos _angle, 0];
+        private _front = ((_out select 0) atan2 (_out select 1)) + 180;
+        _axes = [[cos _front, -sin _front, 0], [sin _front, cos _front, 0], [0, 0, 1]];
+        _height = 0;
+    };
+    if (_axes isEqualTo []) then {
         private _front = _hologram get "front";
         if (_front < 0 || {!isNull attachedTo _projector}) then {
             _front = [_projector getDir _viewer, (getDirVisual _viewer) + 180] select (!isNull attachedTo _projector);
@@ -66,7 +83,7 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
     };
 
     // Several callers stand side by side
-    private _side = ((_hologram get "index") - ((_hologram get "count") - 1) / 2) * 0.85 * _scale;
+    private _side = if (_place isNotEqualTo []) then {0} else {((_hologram get "index") - ((_hologram get "count") - 1) / 2) * 0.85 * _scale};
     private _base = _origin vectorAdd ([_side, 0, 0.06 * _scale] call _fnc_toWorld);
     private _center = _base vectorAdd (_axisUp vectorMultiply (FRAME_CENTER * _scale));
 
@@ -110,7 +127,7 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
         _flicker = _flicker * (0.35 + random 0.5);
         _center = _center vectorAdd (_right vectorMultiply ((random 0.08 - 0.04) * _scale));
     };
-    private _level = (_age / 0.7 min 1) * _flicker * GVAR(brightness);
+    private _level = (_age / 0.7 min 1) * _flicker * ([GVAR(tierGain), GVAR(brightness)] select (_mode in [1, 2])); // the interface has no exposure
     (_hologram get "target") setPiPEffect [3, 1, _level, 1.1, -0.03, [0, 0, 0, 0], [0.3, 0.72, 1.35, 0], [0.299, 0.587, 0.114, 0]];
 
     // The display exists once the texture has been drawn a first time
@@ -139,7 +156,7 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
     private _screen = _hologram get "screen";
     if (_tier != (_hologram get "tier")) then {
         _hologram set ["tier", _tier];
-        {_x setLightIntensity ([1500, 15000, 4000] select _tier)} forEach (_hologram get "lights");
+        {_x setLightIntensity ([1500, 15000, 4000] select _daylight)} forEach (_hologram get "lights");
         _screen setObjectMaterial [0, format [QPATHTOF(data\holo_%1.rvmat), _tier]];
         _screen setObjectMaterial [1, format [QPATHTOF(data\holo_dim_%1.rvmat), _tier]];
         (_hologram get "beam") setObjectMaterial [0, format [QPATHTOF(data\beam_%1.rvmat), _tier]];
@@ -148,6 +165,12 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
     _screen setVectorDirAndUp [_view, _up];
     _screen setObjectScale (FRAME_SIZE * _scale);
 
+    private _shade = _hologram get "shade";
+    _shade hideObject (!GVAR(sun) || {_mode > 0});
+    _shade setPosWorld (_center vectorAdd ((vectorNormalized _view) vectorMultiply (0.1 * _scale)));
+    _shade setVectorDirAndUp [_view, _up];
+    _shade setObjectScale (FRAME_SIZE * _scale);
+
     private _beam = _hologram get "beam";
     _beam setPosWorld (_base vectorDiff (_axisUp vectorMultiply (0.06 * _scale)));
     _beam setVectorDirAndUp [_axisFront, _axisUp];
@@ -155,5 +178,5 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
 
     private _glow = _hologram get "glow";
     _glow setPosASL (_center vectorDiff (_view vectorMultiply (0.5 * _scale)));
-    _glow setLightIntensity (900 * _scale * _scale * _level);
+    _glow setLightIntensity (900 * _scale * _scale * _level / (_hologram get "count"));
 } forEach GVAR(holograms);

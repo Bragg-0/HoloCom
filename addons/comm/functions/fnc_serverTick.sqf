@@ -35,6 +35,8 @@
     } forEach (_x select 1);
 } forEach +GVAR(calls);
 
+if (GVAR(around)) then {call FUNC(serverRing)};
+
 if (objNull in GVAR(projectors)) then {
     GVAR(projectors) = GVAR(projectors) - [objNull];
     GVAR(dirty) = true;

@@ -38,6 +38,19 @@ private _status = switch (true) do {
 };
 (_display displayCtrl IDC_STATUS) ctrlSetText _status;
 
+// Device used for the next call; during a call, the one in use
+private _choice = !isNull GVAR(nearProjector) && {[_player] call FUNC(hasCommunicator)} && {_call isEqualTo []};
+private _table = GVAR(useTable) && {!isNull GVAR(nearProjector)};
+if (_call isNotEqualTo []) then {
+    _table = (_call select 1) findIf {(_x select 0) isEqualTo _player && {!((_x select 1) isKindOf QGVAR(puck))}} >= 0;
+};
+private _device = _display displayCtrl IDC_DEVICE;
+_device ctrlSetText format [LLSTRING(Device), if (_table) then {
+    [[GVAR(nearProjector)] call FUNC(contactName), LLSTRING(Table)] select (isNull GVAR(nearProjector))
+} else {LLSTRING(Communicator)}];
+_device ctrlSetTooltip (["", LLSTRING(DeviceTip)] select _choice);
+_device ctrlEnable _choice;
+
 (_display displayCtrl IDC_CALL) ctrlEnable (lbCurSel _list >= 0 && {_outgoing isEqualTo []});
 private _join = GVAR(joinable) && {_incoming isEqualTo []};
 (_display displayCtrl IDC_ACCEPT) ctrlEnable (_join || {_incoming isNotEqualTo []});

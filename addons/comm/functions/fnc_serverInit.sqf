@@ -3,6 +3,7 @@
 [QGVAR(accept), LINKFUNC(serverAccept)] call CBA_fnc_addEventHandler;
 [QGVAR(join), LINKFUNC(serverJoin)] call CBA_fnc_addEventHandler;
 [QGVAR(hangup), LINKFUNC(serverHangup)] call CBA_fnc_addEventHandler;
+[QGVAR(map), LINKFUNC(serverMap)] call CBA_fnc_addEventHandler;
 [QGVAR(decline), {
     params ["_unit", "_inviteId"];
     private _index = GVAR(invites) findIf {(_x select 0) isEqualTo _inviteId};

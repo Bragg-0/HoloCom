@@ -19,6 +19,7 @@ class CfgPatches {
 #include "CfgVehicles.hpp"
 #include "CfgWeapons.hpp"
 #include "ui\RscTerminal.hpp"
+#include "ui\RscMap.hpp"
 
 class GVAR(cabin_base) {
     idc = -1;

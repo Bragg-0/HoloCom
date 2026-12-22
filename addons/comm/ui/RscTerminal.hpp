@@ -72,7 +72,7 @@ class GVAR(terminal) {
             x = PX(0.8);
             y = PY(2.3);
             w = PW(24.4);
-            h = PH(12.4);
+            h = PH(10.6);
             rowHeight = QUOTE(GH * 1.4);
             sizeEx = QUOTE(GH * 0.95);
             colorBackground[] = {0.02, 0.12, 0.19, 0.8};
@@ -95,11 +95,18 @@ class GVAR(terminal) {
             y = PY(17.2);
             onButtonClick = QUOTE(private _list = (ctrlParent (_this select 0)) displayCtrl IDC_LIST; [ARR_2('call',(ctrlParent _list getVariable QQGVAR(contacts)) select (_list lbValue lbCurSel _list))] call FUNC(request));
         };
+        class Device: Call {
+            idc = IDC_DEVICE;
+            text = "";
+            y = PY(13.2);
+            w = PW(24.4);
+            onButtonClick = QUOTE(GVAR(useTable) = !GVAR(useTable); call FUNC(terminalRefresh));
+        };
         class Accept: Call {
             idc = IDC_ACCEPT;
             text = CSTRING(ActionAccept);
             x = PX(9);
-            onButtonClick = QUOTE(['accept'] call FUNC(request); closeDialog 0);
+            onButtonClick = QUOTE([ARR_3('accept',objNull,GVAR(useTable))] call FUNC(request); closeDialog 0);
         };
         class Decline: Call {
             idc = IDC_DECLINE;

@@ -13,9 +13,12 @@ Dépendance : **CBA_A3**. Facultatifs : ACE3 (menu d'interaction), TFAR beta (vo
 
 - **Appeler** : `Ctrl + Maj + H`, le menu ACE sur soi (HoloCom), ou la molette près d'une table. Choisir un contact, puis « Appeler ».
 - **Répondre, refuser, raccrocher, poser le projecteur** : molette, menu ACE ou terminal.
+- **Table ou communicateur** : à côté d'une table, `Ctrl + Maj + H` et le menu ACE utilisent le communicateur personnel, la molette utilise la table. Le bouton « Appareil » du terminal permet de changer. Un appel reçu en personne se prend sur le communicateur, ou sur la table avec « Répondre sur la table ».
+- **Autour de la table** : les correspondants se tiennent debout autour de la table, tournés vers son centre, à l'écart des personnes présentes et des murs. Tout le monde les voit au même endroit.
 - **Conférence** : appeler un autre contact pendant une communication l'ajoute à l'appel.
-- **Rejoindre un appel** : près d'une table déjà en communication, « Rejoindre l'appel » (molette, menu ACE ou terminal). Tous ceux qui rejoignent apparaissent côte à côte chez les correspondants.
+- **Rejoindre un appel** : près d'une table déjà en communication, « Rejoindre l'appel » (molette, menu ACE ou terminal). Tous ceux qui rejoignent apparaissent chez les correspondants.
 - **En véhicule** : tout marche avec le communicateur, à n'importe quelle place. L'hologramme flotte devant les yeux et suit le regard ; en vue extérieure ou dans une optique, il passe en bas à gauche de l'écran. Le projecteur revient dans la main à la descente. Le correspondant voit une silhouette assise.
+- **Carte holographique** : près d'une table, « Afficher la carte holographique » (molette ou menu ACE). Le terrain apparaît en relief, orienté au nord réel, avec les routes, les bâtiments et les marqueurs de la carte. Tous les joueurs autour de la table voient la même vue et peuvent la changer : « Carte : zoomer », « dézoomer » (de 250 m à 8 km de rayon) et « centrer ici », à l'endroit regardé. Cônes : hommes à pied, flèches : véhicules ; orange : soi-même, vert : son groupe, bleu : les autres alliés. Les ennemis ne sont pas affichés. La carte reste allumée pendant un appel sur la table.
 - S'éloigner de plus de 8 m du projecteur coupe la communication.
 
 Chaque joueur doit activer l'option vidéo **Image dans l'image (PiP)**.
@@ -45,9 +48,16 @@ Déclencher un appel ou y mettre fin par script :
 ["brg_holocom_comm_hangup", [joueur]] call CBA_fnc_serverEvent;
 ```
 
+Piloter la carte d'une table (`"on"`, `"off"`, `"in"`, `"out"` ou `"center"`) :
+
+```sqf
+["brg_holocom_comm_map", [maTable, "on", [4300, 3900], 1000]] call CBA_fnc_serverEvent; // centre, rayon en mètres
+["brg_holocom_comm_map", [maTable, "off"]] call CBA_fnc_serverEvent;
+```
+
 ## Réglages (Options > Addons > HoloCom)
 
-Nombre maximal d'hologrammes, luminosité, contacts alliés uniquement, réponse des IA, voix pendant les appels.
+Nombre maximal d'hologrammes, luminosité, contacts alliés uniquement, réponse des IA, correspondants autour des tables (sinon au-dessus de la table, à la place de la carte), voix pendant les appels.
 
 ## Limites
 
