@@ -8,12 +8,13 @@ Dépendance : **CBA_A3**. Facultatifs : ACE3 (menu d'interaction), TFAR beta (vo
 
 | Élément | Nom de classe | Usage |
 | --- | --- | --- |
-| Communicateur holographique | `brg_holocom_comm_communicator` | Objet d'inventaire. Hologramme miniature devant soi, ou plus grand une fois le projecteur posé au sol |
+| Communicateur holographique | `brg_holocom_comm_communicator` | Objet d'inventaire. Tenu dans la main gauche avec un hologramme miniature, ou plus grand une fois le projecteur posé au sol |
 | Table holographique | `brg_holocom_comm_table` | Objet Eden / Zeus. Hologramme taille réelle |
 
 - **Appeler** : `Ctrl + Maj + H`, le menu ACE sur soi (HoloCom), ou la molette près d'une table. Choisir un contact, puis « Appeler ».
 - **Répondre, refuser, raccrocher, poser le projecteur** : molette, menu ACE ou terminal.
 - **Conférence** : appeler un autre contact pendant une communication l'ajoute à l'appel.
+- **Rejoindre un appel** : près d'une table déjà en communication, « Rejoindre l'appel » (molette, menu ACE ou terminal). Tous ceux qui rejoignent apparaissent côte à côte chez les correspondants.
 - S'éloigner de plus de 8 m du projecteur coupe la communication.
 
 Chaque joueur doit activer l'option vidéo **Image dans l'image (PiP)**.
@@ -39,6 +40,7 @@ Déclencher un appel ou y mettre fin par script :
 
 ```sqf
 ["brg_holocom_comm_call", [officier, joueur]] call CBA_fnc_serverEvent;
+["brg_holocom_comm_join", [joueur, maTable]] call CBA_fnc_serverEvent; // appel déjà en cours sur cette table
 ["brg_holocom_comm_hangup", [joueur]] call CBA_fnc_serverEvent;
 ```
 
@@ -58,6 +60,7 @@ hemtt check
 hemtt launch
 hemtt release
 python tools/build_assets.py   # régénère modèles, matériaux, textures et sons (Pillow requis)
+python tools/build_poses.py    # régénère les poses du bras qui tient le communicateur
 ```
 
 Le projet doit rester dans un chemin court : l'outil de compilation des modèles d'Arma échoue au-delà de 260 caractères.

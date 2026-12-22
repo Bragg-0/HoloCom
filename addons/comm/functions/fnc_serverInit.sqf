@@ -1,6 +1,7 @@
 #include "..\script_component.hpp"
 [QGVAR(call), LINKFUNC(serverCall)] call CBA_fnc_addEventHandler;
 [QGVAR(accept), LINKFUNC(serverAccept)] call CBA_fnc_addEventHandler;
+[QGVAR(join), LINKFUNC(serverJoin)] call CBA_fnc_addEventHandler;
 [QGVAR(hangup), LINKFUNC(serverHangup)] call CBA_fnc_addEventHandler;
 [QGVAR(decline), {
     params ["_unit", "_inviteId"];

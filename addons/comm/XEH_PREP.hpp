@@ -1,7 +1,6 @@
 // Shared
 PREP(callOf);
 PREP(contactName);
-PREP(eyes);
 PREP(findProjector);
 PREP(hasCommunicator);
 PREP(invitesFor);
@@ -15,6 +14,7 @@ PREP(serverAccept);
 PREP(serverCall);
 PREP(serverHangup);
 PREP(serverInit);
+PREP(serverJoin);
 PREP(serverPlace);
 PREP(serverTick);
 PREP(serverVoice);
@@ -24,6 +24,7 @@ PREP(addActions);
 PREP(clientInit);
 PREP(clientTick);
 PREP(contacts);
+PREP(holdPose);
 PREP(request);
 PREP(terminalOpen);
 PREP(terminalRefresh);

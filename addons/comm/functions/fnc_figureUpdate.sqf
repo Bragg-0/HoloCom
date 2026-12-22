@@ -47,5 +47,9 @@ if (_animation isNotEqualTo _oldAnimation) then {
         _figure switchMove [_animation, 0, 0.35, false];
     };
 };
-if (_gesture isNotEqualTo _oldGesture && {_gesture isNotEqualTo "<none>"}) then {_figure switchGesture _gesture};
+if (_gesture isNotEqualTo _oldGesture) then {
+    if (_gesture isNotEqualTo "<none>") exitWith {_figure playGesture _gesture};
+    // The gesture of the hand holding the communicator never ends by itself
+    if ((toLower gestureState _figure) find QGVAR(hold) == 0) then {_figure playGesture "GestureEmpty"};
+};
 if (_heading isNotEqualTo _oldHeading) then {_figure setDir _heading};

@@ -15,6 +15,7 @@ private _fnc_add = {
 
 [LLSTRING(ActionAccept), "#7CFC9A", {["accept"] call FUNC(request)}, QUOTE(GVAR(incoming) isNotEqualTo []), 9] call _fnc_add;
 [LLSTRING(ActionDecline), "#FF8A80", {["decline"] call FUNC(request)}, QUOTE(GVAR(incoming) isNotEqualTo []), 8.9] call _fnc_add;
+[LLSTRING(ActionJoin), "#7CFC9A", {["join"] call FUNC(request)}, QUOTE(GVAR(joinable)), 7] call _fnc_add;
 [LLSTRING(ActionHangup), "#FF8A80", {["hangup"] call FUNC(request)}, QUOTE(GVAR(busy)), 5] call _fnc_add;
 [LLSTRING(ActionPlace), "#6EC6FF", {["place"] call FUNC(request)}, QUOTE(GVAR(portable)), 4.9] call _fnc_add;
 [LLSTRING(ActionOpen), "#6EC6FF", {[] call FUNC(terminalOpen)}, QUOTE(!isNull GVAR(nearProjector)), 4.8] call _fnc_add;

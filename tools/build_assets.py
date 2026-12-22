@@ -139,8 +139,8 @@ def models():
     projector("table", [(1.10, 0, METAL), (1.10, .06, DARK), (1.04, .10, METAL), (1.00, .30, METAL), (.94, .34, METAL), (.72, .34, DARK), (.70, .38, DARK),
                         (.66, .60, METAL), (.60, .66, METAL), (.44, .66, METAL), (.42, .63, DARK), (.40, .63, DARK)], .40, .63, 40, 250,
               [(1.06, 0, .34), (.68, .30, .66)])
-    projector("puck", [(.075, 0, DARK), (.085, .006, METAL), (.085, .020, METAL), (.070, .030, METAL), (.050, .030, DARK), (.048, .027, DARK)], .048, .027, 24, 1,
-              [(.085, 0, .03)])
+    projector("puck", [(.060, 0, DARK), (.068, .005, METAL), (.068, .018, METAL), (.057, .027, METAL), (.041, .027, DARK), (.039, .024, DARK)], .039, .024, 24, 1,
+              [(.068, 0, .027)])
     with open(f"{C}/models/model.cfg", "w") as f:
         f.write('class CfgModels {\n    class Default {\n        sectionsInherit = "";\n        sections[] = {};\n        skeletonName = "";\n    };\n'
                 '    class screen: Default {sections[] = {"screen", "dim"};};\n    class backdrop: Default {};\n    class beam: Default {sections[] = {"beam"};};\n'

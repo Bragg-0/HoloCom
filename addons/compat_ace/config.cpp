@@ -43,6 +43,11 @@ class CfgVehicles {
                     displayName = ECSTRING(comm,ActionDecline);
                     statement = QUOTE(['decline'] call EFUNC(comm,request));
                 };
+                class Join: Open {
+                    displayName = ECSTRING(comm,ActionJoin);
+                    condition = QUOTE(EGVAR(comm,joinable));
+                    statement = QUOTE(['join'] call EFUNC(comm,request));
+                };
                 class Hangup: Open {
                     displayName = ECSTRING(comm,ActionHangup);
                     condition = QUOTE(EGVAR(comm,busy));

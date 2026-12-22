@@ -1,5 +1,6 @@
 #include "..\script_component.hpp"
-// A unit leaves its call and drops its outgoing calls. A call with a single participant left is over
+// A unit leaves its call and drops its outgoing calls. A call with a single side left is over: one participant, or
+// several around the same projector
 params ["_unit"];
 
 private _pending = count GVAR(invites);
@@ -12,7 +13,8 @@ _call params ["_callId", "_participants"];
 
 private _left = _participants select {(_x select 0) isEqualTo _unit};
 private _remaining = _participants - _left;
-if (count _remaining < 2) then {
+private _sides = _remaining apply {_x select 1};
+if (count (_sides arrayIntersect _sides) < 2) then {
     _left append _remaining;
     _remaining = [];
 };
@@ -21,7 +23,7 @@ if (_remaining isEqualTo []) then {GVAR(calls) = GVAR(calls) select {(_x select 
 GVAR(dirty) = true;
 
 [_callId, _left apply {_x select 0}] call FUNC(serverVoice);
-[QGVAR(sound), [(_left apply {_x select 1}) select {!isNull _x} apply {[_x, getPosASL _x] select (_x isKindOf QGVAR(puck))}, QGVAR(end)]] call CBA_fnc_globalEvent;
+[QGVAR(sound), [((_left apply {_x select 1}) arrayIntersect (_left apply {_x select 1})) select {!isNull _x} apply {[_x, getPosASL _x] select (_x isKindOf QGVAR(puck))}, QGVAR(end)]] call CBA_fnc_globalEvent;
 {
     if ((_x select 1) isKindOf QGVAR(puck)) then {deleteVehicle (_x select 1)};
 } forEach _left;

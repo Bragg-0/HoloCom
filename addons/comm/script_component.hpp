@@ -22,6 +22,11 @@
 #define HAND_SCALE 0.16     // size of the hologram of the portable projector, held
 #define GROUND_SCALE 0.5    // and put on the ground
 
+// Portable projector between the thumb and the index, see tools/build_poses.py. In the space of the hand at rest:
+#define HAND_DIR [-0.43, -0.18, -0.88]      // direction of the fingers
+#define HAND_UP [-0.40, 0.917, -0.006]      // direction of the thumb
+#define HAND_OFFSET [-0.0155, 0.0482, -0.0131]
+
 #define IDD_TERMINAL 86240
 #define IDC_TITLE 100
 #define IDC_LIST 101

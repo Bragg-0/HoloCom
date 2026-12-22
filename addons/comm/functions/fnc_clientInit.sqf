@@ -3,9 +3,11 @@
 GVAR(incoming) = [];
 GVAR(busy) = false;
 GVAR(portable) = false;
+GVAR(joinable) = false;
 GVAR(nearProjector) = objNull;
 GVAR(lastRing) = -10;
 GVAR(announced) = -1;
+GVAR(holding) = [];
 
 // Holograms being drawn: key -> hashmap, see hologramCreate
 GVAR(holograms) = createHashMap;
@@ -36,6 +38,7 @@ GVAR(holograms) = createHashMap;
 ["unit", {[_this select 0] call FUNC(addActions)}, true] call CBA_fnc_addPlayerEventHandler;
 
 [LINKFUNC(clientTick), 0.25] call CBA_fnc_addPerFrameHandler;
+[LINKFUNC(holdPose), 0.2] call CBA_fnc_addPerFrameHandler;
 [LINKFUNC(hologramReconcile), 0.5] call CBA_fnc_addPerFrameHandler;
 addMissionEventHandler ["EachFrame", {call FUNC(hologramFrame)}];
 

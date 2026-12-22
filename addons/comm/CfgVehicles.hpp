@@ -146,6 +146,6 @@ class CfgVehicles {
         model = QPATHTOF(data\models\puck.p3d);
         destrType = "DestructNo";
         GVAR(scale) = HAND_SCALE;
-        GVAR(height) = 0.027;
+        GVAR(height) = 0.024;
     };
 };

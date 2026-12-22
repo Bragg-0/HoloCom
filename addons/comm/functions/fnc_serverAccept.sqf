@@ -50,4 +50,4 @@ if (isNull _projector) exitWith {
 if (_isNew) then {GVAR(calls) pushBack _call};
 
 [_call select 0] call FUNC(serverVoice);
-[QGVAR(sound), [(_call select 1) apply {_x select 1}, QGVAR(connect)]] call CBA_fnc_globalEvent;
+[QGVAR(sound), [((_call select 1) apply {_x select 1}) arrayIntersect ((_call select 1) apply {_x select 1}), QGVAR(connect)]] call CBA_fnc_globalEvent;

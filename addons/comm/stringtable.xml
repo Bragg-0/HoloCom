@@ -21,6 +21,10 @@
             <English>End the holocall</English>
             <French>Raccrocher</French>
         </Key>
+        <Key ID="STR_brg_holocom_comm_ActionJoin">
+            <English>Join the holocall</English>
+            <French>Rejoindre l'appel</French>
+        </Key>
         <Key ID="STR_brg_holocom_comm_ActionOpen">
             <English>Holographic communications</English>
             <French>Communications holographiques</French>
@@ -144,6 +148,10 @@
         <Key ID="STR_brg_holocom_comm_StatusInCall">
             <English>In communication with: %1</English>
             <French>En communication avec : %1</French>
+        </Key>
+        <Key ID="STR_brg_holocom_comm_StatusJoinable">
+            <English>A call is in progress on this holotable.</English>
+            <French>Un appel est en cours sur cette table.</French>
         </Key>
         <Key ID="STR_brg_holocom_comm_StatusReady">
             <English>Select a contact to call.</English>

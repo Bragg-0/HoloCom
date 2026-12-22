@@ -32,13 +32,16 @@ private _status = switch (true) do {
     case (_call isNotEqualTo []): {
         format [LLSTRING(StatusInCall), (((_call select 1) apply {_x select 0}) - [_player] apply {name _x}) joinString ", "]
     };
+    case (GVAR(joinable)): {LLSTRING(StatusJoinable)};
     case (_contacts isEqualTo []): {LLSTRING(StatusEmpty)};
     default {LLSTRING(StatusReady)};
 };
 (_display displayCtrl IDC_STATUS) ctrlSetText _status;
 
 (_display displayCtrl IDC_CALL) ctrlEnable (lbCurSel _list >= 0 && {_outgoing isEqualTo []});
-(_display displayCtrl IDC_ACCEPT) ctrlEnable (_incoming isNotEqualTo []);
+private _join = GVAR(joinable) && {_incoming isEqualTo []};
+(_display displayCtrl IDC_ACCEPT) ctrlEnable (_join || {_incoming isNotEqualTo []});
+(_display displayCtrl IDC_ACCEPT) ctrlSetText ([LLSTRING(ActionAccept), LLSTRING(ActionJoin)] select _join);
 (_display displayCtrl IDC_DECLINE) ctrlEnable (_incoming isNotEqualTo []);
 (_display displayCtrl IDC_HANGUP) ctrlEnable GVAR(busy);
 (_display displayCtrl IDC_PLACE) ctrlEnable GVAR(portable);

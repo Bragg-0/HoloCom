@@ -1,24 +1,13 @@
 #include "..\script_component.hpp"
-// Portable projector: in front of the holder (hand height), or on the ground 1.5 m ahead
+// Portable projector: in the hand of the holder, or on the ground 1.5 m ahead
 params ["_unit", "_puck", "_hold"];
 
 if (_hold) exitWith {
-    // Below and ahead of the eyes, whatever the stance: serverTick calls this again when they have moved.
-    // Placed in the world then attached as it is: the origin used by attachTo depends on the stance
-    private _eyes = [_unit] call FUNC(eyes);
-    private _direction = getDir _unit;
-    private _ground = (getPosASL _unit) select 2;
-    private _position = _eyes vectorAdd [
-        0.75 * sin _direction - 0.1 * cos _direction,
-        0.75 * cos _direction + 0.1 * sin _direction,
-        -0.45
-    ];
-    _position set [2, (_position select 2) max (_ground + 0.03)];
+    // In the left hand, see holdPose for the arm
     detach _puck;
-    _puck setDir _direction;
-    _puck setPosASL _position;
-    _puck attachTo [_unit];
-    _puck setVariable [QGVAR(eyes), (_eyes select 2) - _ground];
+    // Follows the rotation of the hand
+    _puck attachTo [_unit, HAND_OFFSET, "lefthand", true];
+    _puck setVectorDirAndUp [HAND_DIR, HAND_UP];
 };
 detach _puck;
 private _position = _unit getPos [1.5, getDir _unit];

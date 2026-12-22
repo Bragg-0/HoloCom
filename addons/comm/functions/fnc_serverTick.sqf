@@ -20,12 +20,6 @@
             || {_projector isKindOf QGVAR(puck) && {!([_unit] call FUNC(hasCommunicator))}}
         ) then {
             [_unit] call FUNC(serverHangup);
-        } else {
-            // Portable projector in hand: follows the stance, but not the small movements of the head
-            private _height = (([_unit] call FUNC(eyes)) select 2) - ((getPosASL _unit) select 2);
-            if (attachedTo _projector isEqualTo _unit && {abs (_height - (_projector getVariable [QGVAR(eyes), 0])) > 0.15}) then {
-                [_unit, _projector, true] call FUNC(serverPlace);
-            };
         };
     } forEach (_x select 1);
 } forEach +GVAR(calls);

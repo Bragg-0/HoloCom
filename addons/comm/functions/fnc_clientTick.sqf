@@ -10,6 +10,10 @@ GVAR(busy) = _call isNotEqualTo [] || {GVAR(invites) findIf {(_x select 1) isEqu
 GVAR(portable) = _call isNotEqualTo [] && {
     (_call select 1) findIf {(_x select 0) isEqualTo _player && {(_x select 1) isKindOf QGVAR(puck)}} >= 0
 };
+// A call is in progress on the table next to the player, without him
+GVAR(joinable) = _call isEqualTo [] && {!isNull GVAR(nearProjector)} && {
+    GVAR(calls) findIf {(_x select 1) findIf {(_x select 1) isEqualTo GVAR(nearProjector)} >= 0} >= 0
+};
 
 // Ringing: projectors around, communicator of the player
 if (diag_tickTime > GVAR(lastRing) + 2.5 && {GVAR(invites) isNotEqualTo []}) then {
