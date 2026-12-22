@@ -31,6 +31,7 @@ PREP(terminalRefresh);
 
 // Holograms (client)
 PREP(figureUpdate);
+PREP(hologramCabin);
 PREP(hologramCreate);
 PREP(hologramDelete);
 PREP(hologramFrame);

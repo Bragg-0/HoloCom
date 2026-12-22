@@ -3,6 +3,7 @@
 if (isNil QGVAR(calls)) exitWith {};
 
 private _eye = AGLToASL positionCameraToWorld [0, 0, 0];
+private _player = call CBA_fnc_currentUnit;
 private _wanted = [];
 // The game cannot film a hologram while a scripted camera (spectator, cinematic) is the main view
 private _scripted = !isNull (missionNamespace getVariable ["ace_spectator_camera", objNull]) || {missionNamespace getVariable [QGVAR(disabled), false]};
@@ -14,7 +15,7 @@ private _scripted = !isNull (missionNamespace getVariable ["ace_spectator_camera
         // Two participants may share a projector: it is drawn once
         if (isNull _projector || {_projector in _done}) then {continue};
         _done pushBack _projector;
-        private _distance = _eye vectorDistance getPosASL _projector;
+        private _distance = if (_viewer isEqualTo _player && {attachedTo _projector isEqualTo _player}) then {0} else {_eye vectorDistance getPosASL _projector};
         if (_distance > RENDER_RANGE) then {continue};
         private _others = (_participants select {(_x select 1) isNotEqualTo _projector}) apply {_x select 0};
         {

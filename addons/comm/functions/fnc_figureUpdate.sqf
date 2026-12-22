@@ -22,7 +22,7 @@ if (diag_tickTime > (_hologram getOrDefault ["nextLoadout", 0])) then {
     };
 };
 
-private _state = _unit getVariable [QGVAR(state), [animationState _unit, "<none>", 0, currentWeapon _unit]];
+private _state = _unit getVariable [QGVAR(state), [animationState _unit, "<none>", 0, currentWeapon _unit, false]];
 private _previous = _hologram getOrDefault ["state", []];
 
 // The figure may have left an animation that the caller still plays (repeated gesture, late state): start it again
@@ -34,6 +34,17 @@ if (animationState _figure == _state select 0) then {
         _figure switchMove [_state select 0, 0, 0.35, false];
     };
 };
+// A seated caller: his seat is not drawn, his feet are put on the projector
+private _shift = [0, 0, 0];
+if (_state param [4, false]) then {
+    private _pelvis = _figure selectionPosition "pelvis";
+    private _left = _figure selectionPosition "leftfoot";
+    private _right = _figure selectionPosition "rightfoot";
+    // The ankles are 10 cm above the soles
+    _shift = [_pelvis select 0, ((_pelvis select 1) + ((_left select 1) max (_right select 1))) / 2, ((_left select 2) min (_right select 2)) - 0.1];
+};
+private _old = _hologram getOrDefault ["shift", _shift];
+_hologram set ["shift", _old vectorAdd ((_shift vectorDiff _old) vectorMultiply 0.1)];
 if (_state isEqualTo _previous) exitWith {};
 _hologram set ["state", _state];
 _state params ["_animation", "_gesture", "_heading", "_weapon"];

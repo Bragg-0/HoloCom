@@ -15,6 +15,7 @@ Dépendance : **CBA_A3**. Facultatifs : ACE3 (menu d'interaction), TFAR beta (vo
 - **Répondre, refuser, raccrocher, poser le projecteur** : molette, menu ACE ou terminal.
 - **Conférence** : appeler un autre contact pendant une communication l'ajoute à l'appel.
 - **Rejoindre un appel** : près d'une table déjà en communication, « Rejoindre l'appel » (molette, menu ACE ou terminal). Tous ceux qui rejoignent apparaissent côte à côte chez les correspondants.
+- **En véhicule** : tout marche avec le communicateur, à n'importe quelle place. L'hologramme flotte devant les yeux et suit le regard ; en vue extérieure ou dans une optique, il passe en bas à gauche de l'écran. Le projecteur revient dans la main à la descente. Le correspondant voit une silhouette assise.
 - S'éloigner de plus de 8 m du projecteur coupe la communication.
 
 Chaque joueur doit activer l'option vidéo **Image dans l'image (PiP)**.
@@ -51,6 +52,7 @@ Nombre maximal d'hologrammes, luminosité, contacts alliés uniquement, réponse
 ## Limites
 
 - Le jeu ne peut pas filmer un hologramme quand une caméra scriptée est la vue principale : pas d'hologramme en spectateur ACE. Avant une cinématique, mettre `brg_holocom_comm_disabled = true` sur les clients. Zeus n'est pas concerné.
+- En véhicule, chacun ne voit que son propre hologramme à l'intérieur de la cabine : les autres passagers ne le voient pas. Une table n'est utilisable depuis un véhicule que si elle est attachée à ce véhicule (`attachTo`).
 - Voix : avec TFAR beta, les participants partagent un intercom privé ; sans TFAR ni ACRE, un canal radio du jeu nommé « HoloCom » est créé. ACRE n'est pas pris en charge.
 
 ## Développement

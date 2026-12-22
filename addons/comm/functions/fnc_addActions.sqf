@@ -7,9 +7,10 @@ _unit setVariable [QGVAR(hasActions), true];
 
 private _fnc_add = {
     params ["_title", "_color", "_code", "_condition", ["_priority", 6]];
+    // In a vehicle, _target is the vehicle
     _unit addAction [
         format ["<t color='%1'><img image='%2'/> %3</t>", _color, ICON, _title],
-        _code, nil, _priority, false, true, "", format ["_this isEqualTo _target && {%1}", _condition]
+        _code, nil, _priority, false, true, "", format ["_this isEqualTo _originalTarget && {%1}", _condition]
     ];
 };
 

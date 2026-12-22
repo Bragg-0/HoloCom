@@ -16,10 +16,21 @@
         _x params ["_unit", "_projector"];
         if (!alive _unit
             || {isNull _projector}
-            || {_unit distance _projector > LEAVE_RANGE}
+            || {attachedTo _projector isNotEqualTo _unit && {_unit distance _projector > LEAVE_RANGE}} // held, it may lag behind a fast vehicle
             || {_projector isKindOf QGVAR(puck) && {!([_unit] call FUNC(hasCommunicator))}}
         ) then {
             [_unit] call FUNC(serverHangup);
+            continue;
+        };
+        // Follows the unit in and out of vehicles
+        if (_projector isKindOf QGVAR(puck)) then {
+            private _seated = _projector getVariable [QGVAR(seated), false];
+            private _move = if (isNull objectParent _unit) then {
+                _seated && {!isNull attachedTo _projector}
+            } else {
+                !_seated || {isNull attachedTo _projector}
+            };
+            if (_move) then {[_unit, _projector, true] call FUNC(serverPlace)};
         };
     } forEach (_x select 1);
 } forEach +GVAR(calls);

@@ -7,6 +7,14 @@ private _holding = [];
         _x params ["_unit", "_projector"];
         if (!isNull _projector && {attachedTo _projector isEqualTo _unit} && {alive _unit} && {isNull objectParent _unit}) then {
             _holding pushBack _unit;
+            // Rotation of the projector in the hand, set three times after each attachment: see serverPlace
+            private _attachment = _projector getVariable [QGVAR(attachment), 0];
+            (_projector getVariable [QGVAR(rotated), [0, 0]]) params ["_last", "_times"];
+            if (_last != _attachment) then {_times = 0};
+            if (_times < 3) then {
+                _projector setVectorDirAndUp [HAND_DIR, HAND_UP];
+                _projector setVariable [QGVAR(rotated), [_attachment, _times + 1]];
+            };
         };
     } forEach (_x select 1);
 } forEach GVAR(calls);

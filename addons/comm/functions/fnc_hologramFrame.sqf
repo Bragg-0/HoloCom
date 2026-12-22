@@ -4,6 +4,19 @@ if (GVAR(holograms) isEqualTo createHashMap) exitWith {};
 
 private _eye = AGLToASL positionCameraToWorld [0, 0, 0];
 private _time = diag_tickTime;
+private _player = call CBA_fnc_currentUnit;
+private _vehicle = objectParent _player;
+private _inside = cameraView isEqualTo "INTERNAL" && {cameraOn isEqualTo _vehicle};
+// In the vehicle the hologram stays in front of the player: it comes back into view when he turns his head, or with his turret
+if (_inside) then {
+    private _look = _vehicle vectorWorldToModelVisual ((AGLToASL positionCameraToWorld [0, 0, 1]) vectorDiff _eye);
+    private _heading = (_look select 0) atan2 (_look select 1);
+    if (isNil QGVAR(cabinHeading)) then {GVAR(cabinHeading) = _heading};
+    private _turn = ((_heading - GVAR(cabinHeading) + 540) mod 360) - 180;
+    GVAR(cabinHeading) = GVAR(cabinHeading) + _turn * (diag_deltaTime / 0.8 min 1);
+} else {
+    GVAR(cabinHeading) = nil;
+};
 private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
 {
     private _hologram = _y;
@@ -12,36 +25,70 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
     [_hologram] call FUNC(figureUpdate);
     (_hologram get "info") params ["_scale", "_height"];
 
-    // Direction the hologram faces: the local participant. Fixed for a projector on the ground, so that one can walk around
-    private _front = _hologram get "front";
-    if (_front < 0 || {!isNull attachedTo _projector}) then {
-        private _viewer = _hologram get "viewer";
-        _front = [_projector getDir _viewer, (getDirVisual _viewer) + 180] select (!isNull attachedTo _projector);
-        _hologram set ["front", _front];
+    // How it is seen: 0 in the world, 1 over the interior of the vehicle, 2 in a corner of the screen, 3 hidden (see hologramCabin)
+    private _viewer = _hologram get "viewer";
+    private _seated = !isNull objectParent _viewer && {attachedTo _projector isEqualTo _viewer};
+    private _mode = 0;
+    if (_seated) then {
+        if (_viewer isEqualTo _player) exitWith {_mode = [2, 1] select _inside};
+        // The game puts some crew members at the centre of their vehicle instead of their seat: nothing is shown then
+        if ((_viewer modelToWorldVisual [0, 0, 0]) distance (objectParent _viewer modelToWorldVisual [0, 0, 0]) < 0.1) then {_mode = 3};
+    };
+
+    // Axes of the hologram: to its right, in front of it, up. It faces the local participant.
+    // Fixed for a projector on the ground, so that one can walk around. In a vehicle, it leans with the seat
+    private _axes = [];
+    private _origin = _projector modelToWorldVisualWorld [0, 0, _height];
+    if (_seated) then {
+        private _axisFront = vectorDirVisual _viewer;
+        private _axisUp = vectorUpVisual _viewer;
+        if (_mode == 1) then {
+            // The camera is the only reliable position of a seat
+            _axisFront = _vehicle vectorModelToWorldVisual [sin GVAR(cabinHeading), cos GVAR(cabinHeading), 0];
+            _axisUp = vectorUpVisual _vehicle;
+            SEAT_OFFSET params ["_x1", "_y1", "_z1"];
+            _origin = _eye vectorAdd ((_axisFront vectorCrossProduct _axisUp) vectorMultiply _x1) vectorAdd (_axisFront vectorMultiply _y1) vectorAdd (_axisUp vectorMultiply (_z1 + _height));
+        };
+        _axisFront = _axisFront vectorMultiply -1;
+        _axes = [_axisFront vectorCrossProduct _axisUp, _axisFront, _axisUp];
+    } else {
+        private _front = _hologram get "front";
+        if (_front < 0 || {!isNull attachedTo _projector}) then {
+            _front = [_projector getDir _viewer, (getDirVisual _viewer) + 180] select (!isNull attachedTo _projector);
+            _hologram set ["front", _front];
+        };
+        _axes = [[cos _front, -sin _front, 0], [sin _front, cos _front, 0], [0, 0, 1]];
+    };
+    _axes params ["_axisRight", "_axisFront", "_axisUp"];
+    private _fnc_toWorld = {
+        params ["_x1", "_y1", "_z1"];
+        (_axisRight vectorMultiply _x1) vectorAdd (_axisFront vectorMultiply _y1) vectorAdd (_axisUp vectorMultiply _z1)
     };
 
     // Several callers stand side by side
     private _side = ((_hologram get "index") - ((_hologram get "count") - 1) / 2) * 0.85 * _scale;
-    private _base = (_projector modelToWorldVisualWorld [0, 0, _height]) vectorAdd [_side * cos _front, -_side * sin _front, 0.06 * _scale];
-    private _center = _base vectorAdd [0, 0, FRAME_CENTER * _scale];
+    private _base = _origin vectorAdd ([_side, 0, 0.06 * _scale] call _fnc_toWorld);
+    private _center = _base vectorAdd (_axisUp vectorMultiply (FRAME_CENTER * _scale));
 
     private _view = _center vectorDiff _eye;
     private _distance = vectorMagnitude _view;
     if (_distance < 0.05) then {continue};
-    _view = vectorNormalized _view;
-    // The panel is never seen from straight above
-    _view set [2, (_view select 2) max -0.9 min 0.9];
-    _view = vectorNormalized _view;
-    private _right = vectorNormalized (_view vectorCrossProduct [0, 0, 1]);
-    private _up = _right vectorCrossProduct _view;
-
     // Same view on the stage, where the figure faces north
-    private _cos = cos _front;
-    private _sin = sin _front;
-    private _fnc_toStage = {[(_this select 0) * _cos - (_this select 1) * _sin, (_this select 0) * _sin + (_this select 1) * _cos, _this select 2]};
-    private _stageView = _view call _fnc_toStage;
-    private _stageUp = _up call _fnc_toStage;
-    private _stageCenter = ((_hologram get "figure") modelToWorldVisualWorld [0, 0, 0]) vectorAdd [0, 0, FRAME_CENTER];
+    private _stageView = vectorNormalized ([_view vectorDotProduct _axisRight, _view vectorDotProduct _axisFront, _view vectorDotProduct _axisUp]);
+    if (_mode == 2) then {
+        // Seen by the occupant from his seat, whatever the camera
+        _stageView = vectorNormalized [0, -1, -0.2];
+        _distance = 0.6;
+    };
+    // The panel is never seen from straight above
+    _stageView set [2, (_stageView select 2) max -0.9 min 0.9];
+    _stageView = vectorNormalized _stageView;
+    private _stageRight = vectorNormalized (_stageView vectorCrossProduct [0, 0, 1]);
+    private _stageUp = _stageRight vectorCrossProduct _stageView;
+    _view = _stageView call _fnc_toWorld;
+    private _right = _stageRight call _fnc_toWorld;
+    private _up = _stageUp call _fnc_toWorld;
+    private _stageCenter = ((_hologram get "figure") modelToWorldVisualWorld (_hologram get "shift")) vectorAdd [0, 0, FRAME_CENTER];
     private _camDistance = _distance / _scale max CAM_DIST_MIN min CAM_DIST_MAX;
 
     private _camera = _hologram get "camera";
@@ -86,6 +133,9 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
         displayUpdate _display;
     };
 
+    // The interior of a vehicle is always drawn over the world: the hologram is drawn over it, in the interface
+    [_hologram, _mode, _origin vectorDiff (_axisUp vectorMultiply _height), _base, _center, _view, _up, _axisFront, _axisUp] call FUNC(hologramCabin);
+
     private _screen = _hologram get "screen";
     if (_tier != (_hologram get "tier")) then {
         _hologram set ["tier", _tier];
@@ -99,8 +149,8 @@ private _tier = [0, [1, 2] select (sunOrMoon > 0.9)] select (sunOrMoon > 0.15);
     _screen setObjectScale (FRAME_SIZE * _scale);
 
     private _beam = _hologram get "beam";
-    _beam setPosWorld (_base vectorAdd [0, 0, -0.06 * _scale]);
-    _beam setVectorDirAndUp [[0, 1, 0], [0, 0, 1]];
+    _beam setPosWorld (_base vectorDiff (_axisUp vectorMultiply (0.06 * _scale)));
+    _beam setVectorDirAndUp [_axisFront, _axisUp];
     _beam setObjectScale (1.3 * _scale);
 
     private _glow = _hologram get "glow";

@@ -27,6 +27,11 @@
 #define HAND_UP [-0.40, 0.917, -0.006]      // direction of the thumb
 #define HAND_OFFSET [-0.0155, 0.0482, -0.0131]
 
+// In a vehicle, from the eyes of the occupant: right, forward, up
+#define SEAT_OFFSET [-0.2, 0.55, -0.3]
+#define CABIN_ASPECTS [1.25, 1.333, 1.6, 1.778, 2.37, 3.556]    // same as tools/build_assets.py
+#define CABIN_FOCAL 1.3333  // measured in game: height of the screen covered by 1 m at 1 m in the interface
+
 #define IDD_TERMINAL 86240
 #define IDC_TITLE 100
 #define IDC_LIST 101

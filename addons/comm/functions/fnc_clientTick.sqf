@@ -7,7 +7,7 @@ GVAR(incoming) = [_player] call FUNC(invitesFor);
 
 private _call = [_player] call FUNC(callOf);
 GVAR(busy) = _call isNotEqualTo [] || {GVAR(invites) findIf {(_x select 1) isEqualTo _player} >= 0};
-GVAR(portable) = _call isNotEqualTo [] && {
+GVAR(portable) = _call isNotEqualTo [] && {isNull objectParent _player} && {
     (_call select 1) findIf {(_x select 0) isEqualTo _player && {(_x select 1) isKindOf QGVAR(puck)}} >= 0
 };
 // A call is in progress on the table next to the player, without him

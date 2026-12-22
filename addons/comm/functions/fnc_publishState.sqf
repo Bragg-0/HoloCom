@@ -13,7 +13,8 @@ if (isNil QGVAR(calls)) then {GVAR(calls) = []}; // the state of the server may 
                 _heading = (round (((getDir _unit) - (_unit getDir _projector)) / 5)) * 5;
                 _heading = (_heading + 720) mod 360;
             };
-            private _state = [animationState _unit, gestureState _unit, _heading, currentWeapon _unit];
+            private _seated = !isNull objectParent _unit;
+            private _state = [animationState _unit, gestureState _unit, _heading, [currentWeapon _unit, ""] select _seated, _seated];
             if (_state isNotEqualTo (_unit getVariable [QGVAR(state), []])) then {
                 _unit setVariable [QGVAR(state), _state, true];
             };

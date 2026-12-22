@@ -14,7 +14,7 @@
 [QGVAR(place), {
     params ["_unit"];
     private _call = [_unit] call FUNC(callOf);
-    if (_call isEqualTo []) exitWith {};
+    if (_call isEqualTo [] || {!isNull objectParent _unit}) exitWith {};
     private _projector = ((_call select 1) select {(_x select 0) isEqualTo _unit}) select 0 select 1;
     if !(_projector isKindOf QGVAR(puck)) exitWith {};
     [_unit, _projector, isNull attachedTo _projector] call FUNC(serverPlace);
